@@ -8,9 +8,9 @@
 	},
 	"id": "techstudent10.discord_rich_presence",
 	"name": "Discord Rich Presence",
-	"version": "v4.1.3",
+	"version": "v5.0.0",
 	"developer": "TechStudent10",
-	"description": "DiscordRPC for Geometry Dash",
+	"description": "Discord Status for Geometry Dash",
 	"settings": {
 		"private-info": {
 			"name": "Show sensitive info",
@@ -24,5 +24,8 @@
 			"type": "bool",
 			"default": true
 		}
+	},
+	"links": {
+		"community": "https://discord.gg/Ck7sAQKC5B"
 	}
 }

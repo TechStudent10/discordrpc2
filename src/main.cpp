@@ -6,8 +6,7 @@ std::string getSysName() {
 #ifdef GEODE_IS_WINDOWS
 	if (!geode::utils::platform::isWine()) {
     	return "Windows";
-    }
-    else {
+    } else {
     	return "Linux";
     }
 #else
@@ -25,4 +24,8 @@ $on_mod(Loaded) {
 
     // start doing things
     Observer::get();
+}
+
+$on_game(Exiting) {
+    Observer::get().isGameClosing = true;
 }

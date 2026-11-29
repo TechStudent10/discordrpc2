@@ -17,6 +17,8 @@ public:
     void updateRPC();
     bool isRPCOverridden = false;
 
+    bool isGameClosing = false;
+
 protected:
     Observer();
     

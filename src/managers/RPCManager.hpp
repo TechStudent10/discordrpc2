@@ -71,6 +71,8 @@ protected:
     bool hasInitializedRPC = false;
     RPCOptions currentOptions;
     RPCManager() {}
+
+    bool rpcConnected = false;
 public:
     static RPCManager& get() {
         static RPCManager instance;
@@ -84,6 +86,7 @@ public:
     time_t startTime;
 
     void initRPC();
+    bool isRPCConnected() { return rpcConnected; }
     void clearRPC();
     void setRPC(RPCOptions options);
 

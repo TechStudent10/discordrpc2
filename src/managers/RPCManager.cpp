@@ -10,10 +10,12 @@ void RPCManager::initRPC() {
     if (hasInitializedRPC) return;
     discord::RPCManager::get()
         .setClientID(APPLICATION_ID)
-        .onReady([](discord::User const& user) {
+        .onReady([this](discord::User const& user) {
+            rpcConnected = true;
             geode::log::info("connected to user {}#{} (user id: {})", user.username, user.discriminator, user.id);
         })
-        .onDisconnected([](int errcode, std::string_view message) {
+        .onDisconnected([this](int errcode, std::string_view message) {
+            rpcConnected = false;
             geode::log::error("disconnected with error code {} - message: {}", errcode, message);
         })
         .initialize();
@@ -24,6 +26,7 @@ void RPCManager::clearRPC() {
 }
 
 void RPCManager::setRPC(RPCOptions options) {
+    if (!rpcConnected) return;
     if (options == currentOptions) return;
 
     currentOptions = options;
